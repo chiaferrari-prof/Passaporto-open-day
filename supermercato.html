@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il Supermercato delle Parole – Il tedesco al supermercato</title>
+<meta name="claude:search" content="Presentazione di 12 diapositive sul tedesco nei nomi dei prodotti del supermercato (Kinder, Haribo, Fanta, Jägermeister, Schwarzkopf). Si sfoglia con frecce, clic o scorrimento a dito; ha un link per tornare al passaporto per la Germania.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:pointer}
+#view img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+#bar{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:#1a1a1a}
+#bar a,#bar button{font:inherit;font-size:14px;color:#fff;background:#2c2c2c;border:1px solid #555;border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar a:focus-visible,#bar button:focus-visible{outline:3px solid #FFCC00;outline-offset:2px}
+#mid{display:flex;align-items:center;gap:10px}
+#ind{font-size:13px;color:#ccc;min-width:56px;text-align:center}
+@media (max-width:560px){#bar a span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="view"><img id="img" alt=""></div>
+<div id="bar">
+  <a href="index.html" title="Torna al passaporto">← <span>Torna al passaporto</span></a>
+  <div id="mid">
+    <button id="prev" type="button" aria-label="Diapositiva precedente">←</button>
+    <div id="ind"></div>
+    <button id="next" type="button" aria-label="Diapositiva successiva">→</button>
+  </div>
+  <button id="fs" type="button" aria-label="Schermo intero">⛶</button>
+</div>
+<script>
+(function(){
+  var N=12,i=0,img=document.getElementById('img'),ind=document.getElementById('ind');
+  var alts=["Il Supermercato delle Parole","Il tedesco è già nelle nostre case ogni giorno","Reparto 1: Gli Scaffali Golosi","Anatomia di un Marchio","Reparto 2: Il Banco Frigo","Espositore Speciale: la gastronomia tedesca","Reparto 3: Il Corridoio Liquido","Il Caso Fanta","Reparto 4: Pulizia e Cura della Persona","Matrice di Sintesi: i tre segreti del naming tedesco","Alla Cassa! Mini-quiz interattivo","Danke!"];
+  function src(n){return 'slides/slide-'+(n<9?'0':'')+(n+1)+'.jpg';}
+  function show(n){
+    if(n<0||n>=N)return; i=n;
+    img.src=src(n); img.alt=alts[n];
+    ind.textContent=(n+1)+' / '+N;
+    document.getElementById('prev').disabled=n===0;
+    document.getElementById('next').disabled=n===N-1;
+    if(n+1<N){var p=new Image();p.src=src(n+1);}
+    try{history.replaceState(null,'','#'+(n+1));}catch(e){}
+  }
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('fs').onclick=function(){
+    try{ if(document.fullscreenElement)document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){}
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+    if(e.key==='Home')show(0); if(e.key==='End')show(N-1);
+  });
+  var v=document.getElementById('view'),sx=null,sw=false;
+  v.addEventListener('pointerdown',function(e){sx=e.clientX});
+  v.addEventListener('pointerup',function(e){
+    if(sx===null)return; var d=e.clientX-sx; sx=null;
+    if(Math.abs(d)>50){sw=true; show(d<0?i+1:i-1);}
+  });
+  v.addEventListener('click',function(e){
+    if(sw){sw=false;return;}
+    var r=v.getBoundingClientRect(); if(e.clientX-r.left>r.width/2)show(i+1);else show(i-1);
+  });
+  var h=parseInt((location.hash||'').slice(1),10);
+  show(h>=1&&h<=N?h-1:0);
+})();
+</script>
+</body>
+</html>

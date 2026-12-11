@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Eins, zwei, drei… i numeri da 1 a 14 in tedesco</title>
+<meta name="claude:search" content="Tabella dei numeri da 1 a 14 in tedesco, scritti in cifra e in lettere, in schede colorate. Accanto all'11 (elf) c'è il disegno di un piccolo elfo e accanto al 12 (zwölf) quello di un diavoletto con lo zolfo. Ha un link per tornare al passaporto per la Germania.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.c{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid #8886;border-radius:12px;padding:10px 14px;min-height:84px}
+.c .d{font-size:38px;font-weight:700;color:var(--red);min-width:50px;text-align:center}
+.c .w{font-size:22px;font-weight:700}
+.c .pic{margin-left:auto;flex:none}
+.c.sp{border-color:var(--gold)}
+.note{color:var(--mut);font-size:14px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<main>
+  <a class="back" href="index.html">← Torna al passaporto</a>
+  <h1><span class="num">2</span>Eins, zwei, drei…</h1>
+  <p class="sub">La bomba con i numeri: da 1 a 14, in cifra e in lettere.</p>
+  <div class="grid" id="g"></div>
+  <p class="note">Attenzione a 11 e 12: sono parole a sé, non seguono la regola di 13 e 14 (drei + zehn, vier + zehn).</p>
+</main>
+<script>
+var W=["eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn"];
+var ELF='<svg class="pic" width="64" height="76" viewBox="0 0 64 76" role="img" aria-label="Piccolo elfo"><path d="M32 2 C34 14 40 24 46 31 L18 31 C24 24 30 14 32 2Z" fill="#2e8b3d" stroke="#14501e" stroke-width="1.5"/><circle cx="32" cy="3" r="3.2" fill="#FFCC00" stroke="#14501e"/><rect x="16" y="29" width="32" height="6" rx="3" fill="#1d6b2b"/><path d="M17 42 L6 36 L16 49Z" fill="#f5cfa6" stroke="#9a6b3b" stroke-width="1.3"/><path d="M47 42 L58 36 L48 49Z" fill="#f5cfa6" stroke="#9a6b3b" stroke-width="1.3"/><circle cx="32" cy="44" r="15" fill="#f9d9b5" stroke="#9a6b3b" stroke-width="1.5"/><circle cx="26" cy="42" r="2" fill="#222"/><circle cx="38" cy="42" r="2" fill="#222"/><circle cx="22.5" cy="48" r="2.6" fill="#f2a08c" opacity=".7"/><circle cx="41.5" cy="48" r="2.6" fill="#f2a08c" opacity=".7"/><path d="M26 49 Q32 55 38 49" fill="none" stroke="#9a3b2b" stroke-width="2" stroke-linecap="round"/><path d="M20 60 Q32 54 44 60 L46 72 L18 72Z" fill="#2e8b3d" stroke="#14501e" stroke-width="1.5"/><rect x="18" y="65" width="28" height="4" fill="#8b5a2b"/><rect x="29" y="64" width="6" height="6" rx="1" fill="#FFCC00"/></svg>';
+var DEV='<svg class="pic" width="84" height="77" viewBox="0 0 92 84" role="img" aria-label="Piccolo diavoletto con zolfo"><path d="M62 56 Q82 54 80 40 L86 42 L82 34 L76 38" fill="none" stroke="#c40000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 8 Q56 -2 62 4 Q58 8 56 14Z" fill="#7a0000"/><path d="M28 14 Q24 2 18 8 Q22 12 24 18Z" fill="#7a0000"/><circle cx="40" cy="26" r="16" fill="#e11"  stroke="#7a0000" stroke-width="1.5"/><path d="M29 19 L36 23 M51 19 L44 23" stroke="#300" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="26" r="2.4" fill="#fff"/><circle cx="46" cy="26" r="2.4" fill="#fff"/><circle cx="34" cy="26.5" r="1.1" fill="#000"/><circle cx="46" cy="26.5" r="1.1" fill="#000"/><path d="M31 34 Q40 42 49 34" fill="#300" stroke="#300" stroke-width="1.5"/><path d="M34 35 l2 3 l2 -3 M42 35 l2 3 l2 -3" fill="#fff"/><path d="M26 44 Q40 38 54 44 L58 66 L22 66Z" fill="#e11" stroke="#7a0000" stroke-width="1.5"/><path d="M64 66 L64 30" stroke="#444" stroke-width="2.4"/><path d="M58 38 L58 29 M64 38 L64 26 M70 38 L70 29 M58 38 Q64 42 70 38" fill="none" stroke="#444" stroke-width="2.4" stroke-linecap="round"/><path d="M30 66 L28 76 M50 66 L52 76" stroke="#7a0000" stroke-width="4" stroke-linecap="round"/><path d="M4 80 L8 66 L16 62 L22 68 L24 80Z" fill="#f3d21b" stroke="#a08a00" stroke-width="1.3"/><path d="M10 80 L12 72 L17 70 L18 80Z" fill="#ffe94d"/><path d="M8 58 Q4 52 8 46 Q12 40 8 34 M17 56 Q13 50 17 44 Q21 38 17 32" fill="none" stroke="#b8b800" stroke-width="2" stroke-linecap="round" opacity=".75"/></svg>';
+var g=document.getElementById('g');
+W.forEach(function(w,k){
+  var n=k+1, extra=n===11?ELF:n===12?DEV:'';
+  g.insertAdjacentHTML('beforeend','<div class="c'+(extra?' sp':'')+'"><span class="d">'+n+'</span><span class="w">'+w+'</span>'+extra+'</div>');
+});
+</script>
+</body>
+</html>

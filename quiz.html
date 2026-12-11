@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Quiz: 10 cose su Germania, Austria e Svizzera</title>
+<meta name="claude:search" content="Quiz a risposta multipla con 7 domande curiose su Germania, Austria e Svizzera, ciascuna con 3 risposte alternative e una curiosità dopo la risposta. Si risponde toccando, si vede subito se è giusta e alla fine compare il punteggio. Ha un link per tornare al passaporto per la Germania.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid #8886;border-radius:10px;padding:14px 16px;margin:10px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:#1a8f3a;background:#1a8f3a22}
+.opt.no{border-color:var(--red);background:#dd000018}
+.opt:disabled{cursor:default}
+.q{font-size:21px;font-weight:700;margin:6px 0 10px}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.bar{height:6px;background:#8884;border-radius:3px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.fb{margin-top:14px;padding:12px 14px;border-left:5px solid var(--gold);background:var(--card);border-radius:4px;font-size:15px}
+.go{margin-top:16px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
+.flag{display:inline-block;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--mut)}
+.end{text-align:center;padding:30px 10px}
+.end .sc{font-size:54px;font-weight:700;color:var(--red)}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<main>
+  <a class="back" href="index.html">← Torna al passaporto</a>
+  <h1><span class="num">1</span>Quiz: 10 cose su Germania, Austria e Svizzera</h1>
+  <p class="sub">7 domande curiose, 3 risposte possibili. Quante ne indovini?</p>
+  <div id="app"></div>
+</main>
+<script>
+(function(){
+  var Q=[
+   {c:"Germania",q:"Quanti Mondiali di calcio ha vinto la Germania?",o:["2","4","6"],a:1,
+    f:"Li ha vinti nel 1954, 1974, 1990 e 2014. Nel 2014, in finale, ha battuto l'Argentina."},
+   {c:"Germania",q:"Con quanti Paesi confina la Germania?",o:["5","9","12"],a:1,
+    f:"Danimarca, Polonia, Cechia, Austria, Svizzera, Francia, Lussemburgo, Belgio e Paesi Bassi: nove vicini!"},
+   {c:"Austria",q:"In quale città austriaca è nato Mozart?",o:["Vienna","Innsbruck","Salisburgo"],a:2,
+    f:"Wolfgang Amadeus Mozart nacque a Salisburgo (Salzburg) nel 1756, ma visse e lavorò molti anni a Vienna."},
+   {c:"Austria",q:"Che cos'è la Sachertorte, il famoso dolce di Vienna?",o:["Una torta al cioccolato con marmellata di albicocche","Un rotolo di pasta sfoglia con le mele","Una torta di formaggio con l'uvetta"],a:0,
+    f:"La inventò nel 1832 Franz Sacher, che allora aveva solo 16 anni."},
+   {c:"Svizzera",q:"Qual è la capitale della Svizzera?",o:["Zurigo","Ginevra","Berna"],a:2,
+    f:"Zurigo e Ginevra sono più famose e più grandi, ma la capitale federale è Berna (Bern)."},
+   {c:"Svizzera",q:"Quante sono le lingue nazionali della Svizzera?",o:["2","4","6"],a:1,
+    f:"Tedesco, francese, italiano e romancio: quattro lingue in un Paese piccolo!"},
+   {c:"Germania",q:"Quale di queste case automobilistiche è tedesca?",o:["Renault","Volkswagen","Toyota"],a:1,
+    f:"Volkswagen significa «auto del popolo». Anche BMW, Mercedes e Audi sono marchi tedeschi."}
+  ];
+  var i=0,score=0,app=document.getElementById('app');
+  function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function render(){
+    if(i>=Q.length){
+      var msg=score>=6?"Fantastisch! Sei un vero esperto.":score>=4?"Gut gemacht! Bel risultato.":"Nicht schlecht! Riprova, ti viene meglio.";
+      app.innerHTML='<div class="end"><div class="sc">'+score+' / '+Q.length+'</div><p style="font-size:20px">'+msg+'</p><button class="go" id="again" type="button">Rifai il quiz</button></div>';
+      document.getElementById('again').onclick=function(){i=0;score=0;render()};
+      return;
+    }
+    var q=Q[i], opts=shuffle(q.o.map(function(t,k){return {t:t,ok:k===q.a}}));
+    var h='<div class="meta"><span>Domanda '+(i+1)+' di '+Q.length+'</span><span class="flag">'+q.c.toUpperCase()+'</span></div>'+
+      '<div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><div class="q">'+esc(q.q)+'</div><div id="opts">';
+    opts.forEach(function(o,k){h+='<button type="button" class="opt" data-k="'+k+'">'+'ABC'[k]+') '+esc(o.t)+'</button>'});
+    h+='</div><div id="fb"></div>';
+    app.innerHTML=h;
+    var btns=app.querySelectorAll('.opt');
+    btns.forEach(function(b){b.onclick=function(){
+      var o=opts[+b.dataset.k];
+      btns.forEach(function(x,k){x.disabled=true;if(opts[k].ok)x.classList.add('ok')});
+      if(o.ok){score++}else{b.classList.add('no')}
+      document.getElementById('fb').innerHTML='<div class="fb"><b>'+(o.ok?'Richtig! Giusto.':'Falsch! Sbagliato.')+'</b> '+esc(q.f)+'</div><button class="go" id="nx" type="button">'+(i===Q.length-1?'Vedi il risultato':'Avanti →')+'</button>';
+      var nx=document.getElementById('nx'); nx.focus(); nx.onclick=function(){i++;render()};
+    }});
+  }
+  render();
+})();
+</script>
+</body>
+</html>
